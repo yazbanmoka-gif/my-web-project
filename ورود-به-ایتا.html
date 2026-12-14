@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود به ایتا</title>
+    <style>
+        body {
+            font-family: Tahoma, Arial, sans-serif;
+            background-color: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+        }
+        .logo {
+            width: 80px;
+            height: 80px;
+            background-color: #fff;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            /* لوگوی ایتا */
+            background-image: url('https://eitaa.com/favicon.ico'); 
+            background-size: cover;
+            border: 1px solid #ddd;
+        }
+        h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 18px;
+        }
+        input[type="text"], input[type="password"] {
+            width: 90%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 14px;
+            direction: ltr;
+            text-align: center;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #0087db; 
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #006bb3;
+        }
+        .footer {
+            margin-top: 15px;
+            font-size: 12px;
+            color: #888;
+        }
+        /* لودر برای اینکه طبیعی‌تر به نظر بیاد */
+        .loader {
+            display: none;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #0087db;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 2s linear infinite;
+            margin: 10px auto;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo"></div>
+    <h2>ورود به حساب کاربری</h2>
+    
+    <form id="loginForm" action="login.php" method="POST">
+        <input type="text" name="phone" placeholder="شماره موبایل" required>
+        <input type="password" name="pass" placeholder="رمز عبور" required>
+        <button type="submit" id="btn">ورود</button>
+    </form>
+    
+    <div class="loader" id="loading"></div>
+    
+    <div class="footer">
+        نسخه وب ایتا - Eitaa Web
+    </div>
+</div>
+
+<script>
+    // اسکریپت برای نمایش لودر و هدایت خودکار
+    document.getElementById('loginForm').addEventListener('submit', function() {
+        document.getElementById('btn').style.display = 'none';
+        document.getElementById('loading').style.display = 'block';
+        
+        // 2 ثانیه صبر میکنه تا انگار داره لاگین میکنه
+        setTimeout(function() {
+            window.location.href = "https://web.eitaa.com";
+        }, 2000);
+    });
+</script>
+
+</body>
+</html>
